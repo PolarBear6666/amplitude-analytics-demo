@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BWBMart Insights Demo</title>
+
+    <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.1-min.js.gz"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .hero-container {
+            text-align: center;
+            background: #ffffff;
+            padding: 40px 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 { color: #111827; font-size: 2.2rem; margin-bottom: 12px; }
+        p { color: #4b5563; font-size: 1.1rem; margin-bottom: 30px; line-height: 1.5; }
+        .btn-group { display: flex; justify-content: center; gap: 16px; }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        #signUpBtn { background-color: #2563eb; color: white; }
+        #signUpBtn:hover { background-color: #1d4ed8; }
+        #demoBtn { background-color: #e5e7eb; color: #374151; }
+        #demoBtn:hover { background-color: #d1d5db; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-container">
+        <h1>Welcome to My Demo Landing Page</h1>
+        <p>This is an implementation test.</p>
+        
+        <div class="btn-group">
+            <button id="signUpBtn">Sign Up</button>
+            <button id="demoBtn">Request Demo</button>
+        </div>
+    </div>
+
+    <script>
+        //  Explicitly hold execution until the DOM elements are drawn and ready in memory
+        window.addEventListener('DOMContentLoaded', function() {
+            
+            // Check if Amplitude successfully bound itself to the top-level window context
+            if (window.amplitude) {
+                
+                // Initialize using the correct global object parameter signature
+                window.amplitude.init('d60fa8eaa37c13fbefb0374e0c8a6cb', {
+                    defaultTracking: true
+                });
+                
+                console.log("Amplitude Global Pipeline fully resolved and active!");
+                
+                // Fire initialization entry telemetry
+                window.amplitude.track('Landing Page Opened');
+
+                // Bind listener triggers to the physical page elements
+                document.getElementById('signUpBtn').onclick = function() {
+                    window.amplitude.track('CTA Clicked', { 'Button Name': 'Sign Up' });
+                    alert('Sign Up Button is Clicked! (Event Sent to Amplitude)');
+                };
+
+                document.getElementById('demoBtn').onclick = function() {
+                    window.amplitude.track('CTA Clicked', { 'Button Name': 'Request Demo' });
+                    alert('Request Demo Button is Clicked! (Event Sent to Amplitude)');
+                };
+
+            } else {
+                console.error("Critical Failure: Amplitude script object was not detected in window scope.");
+            }
+        });
+    </script>
+
+</body>
+</html>
